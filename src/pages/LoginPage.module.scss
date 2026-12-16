@@ -94,11 +94,8 @@
 }
 
 .brandLogo {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  object-fit: cover;
   flex-shrink: 0;
+  color: var(--text-primary);
 }
 
 .languageSelect {
@@ -298,10 +295,7 @@
 }
 
 .splashLogo {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  object-fit: cover;
+  color: var(--text-primary);
 }
 
 .splashText {

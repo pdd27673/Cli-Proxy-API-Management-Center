@@ -10,6 +10,7 @@ import {
   CPA_BUILD_DATE_HEADER_KEYS,
   CPA_SUPPORT_PLUGIN_HEADER_KEYS,
   CPA_VERSION_HEADER_KEYS,
+  MANAGEMENT_API_PREFIX,
   REQUEST_TIMEOUT_MS,
   VERSION_HEADER_KEYS,
 } from '@/utils/constants';
@@ -22,6 +23,8 @@ class ApiClient {
   private apiBase: string = '';
   private managementKey: string = '';
   private connectionRevision = 0;
+  /** False for sibling services (the collector): their 401 is not a management-key rejection. */
+  private emitUnauthorized = true;
 
   private readonly requestRevisions = new WeakMap<AxiosRequestConfig, number>();
 
@@ -66,6 +69,26 @@ class ApiClient {
     client.apiBase = this.apiBase;
     client.managementKey = this.managementKey;
     client.instance.defaults.timeout = this.instance.defaults.timeout;
+    return client;
+  }
+
+  /**
+   * Like captureConnection, but targets a sibling service on the same origin by replacing the
+   * management prefix (e.g. `/collector/v1`). Shares bearer auth, error normalization and events.
+   */
+  captureConnectionAt(
+    prefix: string,
+    isCurrent: () => boolean = () => true,
+    { emitUnauthorized = true }: { emitUnauthorized?: boolean } = {}
+  ): ApiClient {
+    const client = this.captureConnection(isCurrent);
+    client.emitUnauthorized = emitUnauthorized;
+    if (client.apiBase) {
+      const origin = client.apiBase.endsWith(MANAGEMENT_API_PREFIX)
+        ? client.apiBase.slice(0, -MANAGEMENT_API_PREFIX.length)
+        : client.apiBase;
+      client.apiBase = `${origin}${prefix}`;
+    }
     return client;
   }
 
@@ -206,6 +229,7 @@ class ApiClient {
         responseData.verified === false;
       if (
         error.response?.status === 401 &&
+        this.emitUnauthorized &&
         !inferenceRefusal &&
         this.canEmit(error.config ?? error.response.config)
       ) {

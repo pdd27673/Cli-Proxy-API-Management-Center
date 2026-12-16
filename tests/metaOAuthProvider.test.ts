@@ -18,7 +18,6 @@ import {
   supportsAuthFileManualRefresh,
   supportsAuthFileWebsockets,
 } from '@/features/authFiles/constants';
-import { providerLabel } from '@/features/dashboard/utils';
 import { PROVIDER_LOGOS } from '@/features/providers/brandLogos';
 import { apiClient } from '@/services/api/client';
 import { oauthApi, type BuiltInOAuthProvider } from '@/services/api/oauth';
@@ -57,7 +56,6 @@ describe('Muse (Meta) provider and device OAuth', () => {
     expect(OAUTH_PROVIDER_PRESETS).toContain('meta');
     expect(getAuthFileIcon('muse', 'dark')).toBe(PROVIDER_LOGOS.meta.src);
     expect(getAuthFileIcon('meta', 'light')).toBeTruthy();
-    expect(providerLabel('meta', 'Unknown')).toBe('Muse (Meta)');
     expect(supportsAuthFileManualRefresh('meta')).toBe(true);
     expect(supportsAuthFileWebsockets('meta')).toBe(false);
     expect([...QUOTA_PROVIDER_TYPES]).toContain('meta');

@@ -235,7 +235,7 @@ describe('routing board rendering', () => {
     expect(readFileSync('src/router/MainRoutes.tsx', 'utf8')).toContain(
       "{ path: '/routing', element: <RoutingPage /> }"
     );
-    expect(readFileSync('src/components/layout/MainLayout.tsx', 'utf8')).toContain(
+    expect(readFileSync('src/components/layout/navModel.ts', 'utf8')).toContain(
       "labelKey: 'nav.routing'"
     );
   });

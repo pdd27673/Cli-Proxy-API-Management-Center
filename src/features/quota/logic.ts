@@ -154,3 +154,79 @@ export function paginate<T>(items: T[], page: number, pageSize: number): QuotaPa
     totalPages,
   };
 }
+
+/**
+ * Providers whose quota is only ever read on an explicit user action. Antigravity
+ * is limits-only (not routed), and probing it automatically risks the protected
+ * Google account, so it is excluded from every automatic load path.
+ */
+export const MANUAL_ONLY_QUOTA_TYPES: ReadonlySet<QuotaProviderType> = new Set(['antigravity']);
+
+export const selectAutoLoadTargets = (entries: QuotaFileEntry[]): QuotaFileEntry[] =>
+  entries.filter((entry) => !MANUAL_ONLY_QUOTA_TYPES.has(entry.type));
+
+export type QuotaFamilyId = 'claude' | 'gpt' | 'antigravity';
+
+export interface QuotaFamilyRow {
+  entry: QuotaFileEntry;
+  /** 1-based position in the family's fallback order (all credentials, not just this page). */
+  position: number;
+  priority: number;
+  /** 0 = preferred tier; each lower distinct priority is the next fallback. */
+  tierIndex: number;
+}
+
+export interface QuotaFamily {
+  id: QuotaFamilyId;
+  rows: QuotaFamilyRow[];
+}
+
+const FAMILY_BY_TYPE: Partial<Record<QuotaProviderType, QuotaFamilyId>> = {
+  claude: 'claude',
+  codex: 'gpt',
+  antigravity: 'antigravity',
+};
+const FAMILY_ORDER: QuotaFamilyId[] = ['claude', 'gpt', 'antigravity'];
+
+export const quotaFamilyOf = (type: QuotaProviderType): QuotaFamilyId | null =>
+  FAMILY_BY_TYPE[type] ?? null;
+
+const priorityOf = (file: AuthFileItem): number =>
+  typeof file.priority === 'number' && Number.isFinite(file.priority) ? file.priority : 0;
+
+/**
+ * Group entries into Claude, GPT and Antigravity families. Position and tier come
+ * from the whole family (`all`) ordered by priority desc, so numbers stay stable
+ * when pagination or search shows only part of it; `visible` picks the rows shown.
+ * `keepOrder` keeps the incoming order of `visible` (used by "soonest recovery").
+ */
+export function buildQuotaFamilies(
+  all: QuotaFileEntry[],
+  visible: QuotaFileEntry[],
+  keepOrder = false
+): QuotaFamily[] {
+  const families: QuotaFamily[] = [];
+  for (const id of FAMILY_ORDER) {
+    const members = all.filter((entry) => quotaFamilyOf(entry.type) === id);
+    const ranked = members
+      .map((entry, index) => ({ entry, index, priority: priorityOf(entry.file) }))
+      .sort((a, b) => b.priority - a.priority || a.index - b.index);
+    const tiers = [...new Set(ranked.map((item) => item.priority))];
+    const info = new Map<AuthFileItem, QuotaFamilyRow>();
+    ranked.forEach((item, index) =>
+      info.set(item.entry.file, {
+        entry: item.entry,
+        position: index + 1,
+        priority: item.priority,
+        tierIndex: tiers.indexOf(item.priority),
+      })
+    );
+    const shown = visible.filter((entry) => quotaFamilyOf(entry.type) === id);
+    const rows = shown
+      .map((entry) => info.get(entry.file))
+      .filter((row): row is QuotaFamilyRow => row !== undefined);
+    if (!keepOrder) rows.sort((a, b) => a.position - b.position);
+    if (rows.length > 0) families.push({ id, rows });
+  }
+  return families;
+}

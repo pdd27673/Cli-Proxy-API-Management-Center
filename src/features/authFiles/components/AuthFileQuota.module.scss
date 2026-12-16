@@ -176,26 +176,20 @@ button.quotaMessageAction {
 .quotaBar {
   height: 6px;
   border-radius: $radius-full;
-  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  background: var(--track);
   overflow: hidden;
 }
 
 .quotaBarFill {
   height: 100%;
   border-radius: $radius-full;
+  background: var(--level);
   transition: width 360ms var(--ease-out-strong, ease);
 }
 
-.quotaBarFillHigh {
-  background: var(--viz-success);
-}
-
-.quotaBarFillMedium {
-  background: var(--quota-medium-color);
-}
-
+/* Calm palette: neutral level fill; muted red only for an exhausted window. */
 .quotaBarFillLow {
-  background: var(--viz-failure);
+  background: var(--calm-error);
 }
 
 /* ---------- 计划徽章（codexPlan*：antigravity/claude/xai 复用） ---------- */

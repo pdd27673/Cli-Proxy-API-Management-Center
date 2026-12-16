@@ -1,0 +1,26 @@
+{
+ "rows": [
+  {
+   "key": "Claude a11\u2026",
+   "cost": 10.312813305000004,
+   "requests": 86,
+   "failed": 0,
+   "tokens": {
+    "input": 217,
+    "output": 51286,
+    "cached": 29564634
+   }
+  },
+  {
+   "key": "Claude gmail",
+   "cost": 2.2387089000000002,
+   "requests": 23,
+   "failed": 3,
+   "tokens": {
+    "input": 46,
+    "output": 13668,
+    "cached": 8562771
+   }
+  }
+ ]
+}

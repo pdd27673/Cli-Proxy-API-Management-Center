@@ -402,7 +402,7 @@ describe('Claude usage snapshot rendering and retention', () => {
     expect(markup).toContain('Extra Usage');
     expect(markup).toContain('Enabled');
     expect(markup).toContain('Spent $12.50 / Limit $50.00');
-    expect(markup).toContain('25% used');
+    expect(markup).toContain('75% left');
     expect(markup).toContain('iguana_necktie');
     expect(markup).toContain('$94.96 remaining');
     expect(markup).toContain('Spent $5.04 / Limit $100.00');
@@ -418,7 +418,7 @@ describe('Claude usage snapshot rendering and retention', () => {
     const markup = render({ ...quota, planType: 'plan_max' });
     // State belongs with the label; the right-hand telemetry is numeric.
     expect(markup).toContain(
-      '<div class="claudeExtraUsageTitle"><span class="quotaModel">Extra Usage</span><span class="claudeExtraUsageStatus">Enabled</span></div><div class="quotaMeta"><span class="quotaPercent">25% used</span>'
+      '<div class="claudeExtraUsageTitle"><span class="quotaModel">Extra Usage</span><span class="claudeExtraUsageStatus">Enabled</span></div><div class="quotaMeta"><span class="quotaPercent">75% left</span>'
     );
     expect(markup).toContain(
       '<span class="quotaModel" title="iguana_necktie">iguana_necktie</span><div class="quotaMeta"><span class="quotaPercent">$94.96 remaining</span>'

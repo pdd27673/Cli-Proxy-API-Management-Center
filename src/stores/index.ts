@@ -8,6 +8,7 @@ export { useLanguageStore } from './useLanguageStore';
 export { useAuthStore } from './useAuthStore';
 export { useLoginTransitionStore } from './useLoginTransitionStore';
 export { useConfigStore } from './useConfigStore';
+export { useLastUpdatedStore } from './useLastUpdatedStore';
 export { useModelsStore } from './useModelsStore';
 export {
   captureQuotaCacheGeneration,

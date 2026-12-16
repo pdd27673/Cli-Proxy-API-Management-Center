@@ -471,11 +471,12 @@
   border: 1px solid var(--border-color);
   cursor: pointer;
 }
-.statusSuccess {
-  color: var(--success-badge-text);
-  background: var(--success-badge-bg);
+.statusSuccess,
+.statusInfo {
+  // OK and redirect statuses stay neutral; colour is reserved for failures.
+  color: var(--text-secondary);
+  background: var(--bg-secondary);
 }
-.statusInfo,
 .levelInfo {
   color: var(--info-color);
   background: color-mix(in srgb, var(--info-color) 8%, transparent);

@@ -64,7 +64,7 @@ export function PluginQuotaBody({ quota, classes }: QuotaBodyProps<PluginQuotaSt
                     </span>
                     <div className={classes.quotaMeta}>
                       <span className={classes.quotaPercent}>
-                        {t('plugin_quota.remaining_percent', { percent })}
+                        {t('common.quota_left', { percent })}
                       </span>
                       <span className={classes.quotaReset}>{formatReset(bucket.resetTime)}</span>
                     </div>

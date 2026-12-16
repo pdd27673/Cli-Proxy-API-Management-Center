@@ -47,8 +47,6 @@ export interface QuotaClassMap {
   // 水位条（QuotaMeter）
   quotaBar: string;
   quotaBarFill: string;
-  quotaBarFillHigh: string;
-  quotaBarFillMedium: string;
   quotaBarFillLow: string;
 }
 
@@ -83,8 +81,6 @@ export const QUOTA_CLASS_KEYS: readonly (keyof QuotaClassMap)[] = [
   'antigravityQuotaGroupTitle',
   'quotaBar',
   'quotaBarFill',
-  'quotaBarFillHigh',
-  'quotaBarFillMedium',
   'quotaBarFillLow',
 ];
 

@@ -93,7 +93,9 @@ export function ClaudeQuotaBody({
             {extraUsage.utilization !== null && (
               <div className={classes.quotaMeta}>
                 <span className={classes.quotaPercent}>
-                  {t('claude_quota.usage_utilization', { percent: extraUsage.utilization })}
+                  {t('common.quota_left', {
+                    percent: Math.round(Math.max(0, Math.min(100, 100 - extraUsage.utilization))),
+                  })}
                 </span>
               </div>
             )}
@@ -167,7 +169,8 @@ export function ClaudeQuotaBody({
           const clampedUsed = used === null ? null : Math.max(0, Math.min(100, used));
           const remaining =
             clampedUsed === null ? null : Math.max(0, Math.min(100, 100 - clampedUsed));
-          const percentLabel = remaining === null ? '--' : `${Math.round(remaining)}%`;
+          const percentLabel =
+            remaining === null ? '--' : t('common.quota_left', { percent: Math.round(remaining) });
           const windowLabel = window.labelKey ? t(window.labelKey) : window.label;
           const resetDisplay = buildResetDisplay(
             window.resetLabel,
@@ -187,7 +190,12 @@ export function ClaudeQuotaBody({
               <div className={classes.quotaRowHeader}>
                 <span className={classes.quotaModel}>{windowLabel}</span>
                 <div className={classes.quotaMeta}>
-                  <span className={classes.quotaPercent}>{percentLabel}</span>
+                  <span
+                    className={classes.quotaPercent}
+                    data-state={remaining === 0 ? 'bad' : undefined}
+                  >
+                    {percentLabel}
+                  </span>
                   {resetDisplay && (
                     <QuotaResetLabel display={resetDisplay} classes={classes} soon={soon} />
                   )}

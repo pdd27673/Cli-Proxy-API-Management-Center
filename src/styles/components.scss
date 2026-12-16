@@ -573,3 +573,17 @@ textarea {
 .hint {
   color: var(--text-secondary);
 }
+
+// Quota fills pick their colour from the shared level (see utils/attention.ts).
+// Set on the bar's track; the fill inherits --level. Unknown/unset stays neutral.
+[data-quota-level='ok'] {
+  --level: var(--level-ok);
+}
+
+[data-quota-level='low'] {
+  --level: var(--level-low);
+}
+
+[data-quota-level='critical'] {
+  --level: var(--level-critical);
+}

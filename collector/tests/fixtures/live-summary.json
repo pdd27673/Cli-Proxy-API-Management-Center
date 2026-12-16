@@ -1,0 +1,18 @@
+{
+ "cost": 12.551522205000003,
+ "costUnpriced": [],
+ "requests": 117,
+ "failed": 11,
+ "avoidable": {
+  "model_choice": 0,
+  "routing": 1
+ },
+ "failovers": 1,
+ "tokens": {
+  "input": 263,
+  "output": 64954,
+  "cached": 38127405,
+  "reasoning": 14402
+ },
+ "cacheSavings": 140.45295452000002
+}

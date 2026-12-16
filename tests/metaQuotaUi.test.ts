@@ -63,7 +63,6 @@ describe('Muse quota UI integration', () => {
       'window_duration_hours',
       'weekly',
       'unknown',
-      'remaining',
     ]) {
       expect(translations.meta_quota[key]).toBeTruthy();
     }

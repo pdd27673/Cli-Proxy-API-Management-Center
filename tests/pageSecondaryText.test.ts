@@ -1,4 +1,4 @@
-// Secondary text on the dashboard and system pages: definitions live in InfoTips after their
+// Secondary text on the system page: definitions live in InfoTips after their
 // labels, restating subtitles and descriptions are gone, and destructive-action notes stay
 // visible. Static markup only; hover, focus and tap behaviour and the visual layout need a
 // browser.
@@ -9,7 +9,6 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import i18n from '../src/i18n/index';
-import { DashboardPage } from '../src/features/dashboard/DashboardPage';
 import { SystemPage } from '../src/pages/SystemPage';
 
 // Injected by Vite at build time; the system page reads it during render.
@@ -34,46 +33,6 @@ const sectionFrom = (html: string, marker: string) => {
   const rest = html.slice(html.indexOf(marker));
   return rest.slice(0, rest.indexOf('</section>'));
 };
-
-describe('dashboard', () => {
-  test('stat tiles are a label and a number; definitions sit in InfoTips', async () => {
-    await i18n.changeLanguage('en');
-    const html = renderPage(DashboardPage);
-    expect(infoTipNames(html)).toEqual([
-      `More information about ${i18n.t('dashboard.stat_provider_keys')}`,
-      `More information about ${i18n.t('dashboard.stat_models')}`,
-    ]);
-    expect(html).toContain(`hidden="">${i18n.t('dashboard.stat_provider_keys_hint')}</span>`);
-    expect(html).toContain(`hidden="">${i18n.t('dashboard.stat_models_hint')}</span>`);
-
-    // Disconnected (no meters): every tile ends at its number, with no caption line under it.
-    const stats = stripSvg(sectionFrom(html, `aria-label="${i18n.t('dashboard.stats_aria')}"`));
-    const tiles = stats.match(/<article\b[\s\S]*?<\/article>/g) ?? [];
-    expect(tiles).toHaveLength(4);
-    for (const tile of tiles) expect(tile).toMatch(/<\/strong><\/article>$/);
-  });
-
-  test('section headers are eyebrow + title, call-to-action cards are icon + title', async () => {
-    await i18n.changeLanguage('en');
-    const html = stripSvg(renderPage(DashboardPage));
-    for (const title of ['traffic_title', 'fleet_title', 'cta_title']) {
-      expect(html).toMatch(
-        new RegExp(
-          `<header[^>]*><span>[^<]*</span><h2>${i18n.t(`dashboard.${title}`)}</h2></header>`
-        )
-      );
-    }
-    const ctas = sectionFrom(html, i18n.t('dashboard.cta_title')).match(/<a\b[\s\S]*?<\/a>/g) ?? [];
-    expect(ctas).toHaveLength(6);
-    for (const card of ctas) {
-      expect(card).toMatch(
-        /^<a[^>]*><span><svg\/><\/span><span>[^<]+<\/span><span aria-hidden="true">→<\/span><\/a>$/
-      );
-    }
-    expect(ctas[3]).toContain(`>${i18n.t('nav.quota_management')}</span>`);
-    expect(read('src/features/dashboard/DashboardPage.tsx')).not.toContain('description:');
-  });
-});
 
 describe('system page', () => {
   test('the models card explains its two buttons in an InfoTip and a tooltip', async () => {

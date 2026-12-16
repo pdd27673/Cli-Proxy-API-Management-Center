@@ -28,6 +28,7 @@ import { getQuotaCacheKey } from '@/utils/quota/identity';
 import { ProviderTabs } from '@/features/authFiles/components/ProviderTabs';
 import { QuotaHeader } from './components/QuotaHeader';
 import { QuotaCard } from './components/QuotaCard';
+import { QuotaFamilyPanel } from './components/QuotaFamilyPanel';
 import { QuotaTimeline } from './components/QuotaTimeline';
 import {
   CARD_ENTRANCE_BUDGET_MS,
@@ -41,12 +42,14 @@ import {
   type QuotaTabId,
 } from './constants';
 import {
+  buildQuotaFamilies,
   buildTabCounts,
   canRefreshQuotaAfterList,
   classifyQuotaFiles,
   filterEntriesByTab,
   filterEntriesBySearch,
   paginate,
+  quotaFamilyOf,
   sortQuotaEntries,
   type QuotaFileEntry,
 } from './logic';
@@ -225,6 +228,16 @@ export function QuotaPage() {
     [sortedEntries, page]
   );
 
+  // Claude / GPT / Antigravity render as family panels; positions come from all entries.
+  const families = useMemo(
+    () => buildQuotaFamilies(entries, pageItems, sortMode !== 'default'),
+    [entries, pageItems, sortMode]
+  );
+  const otherItems = useMemo(
+    () => pageItems.filter((entry) => quotaFamilyOf(entry.type) === null),
+    [pageItems]
+  );
+
   const handleTabChange = useCallback((next: string) => {
     setTab(next as QuotaTabId);
     setPage(1);
@@ -325,7 +338,7 @@ export function QuotaPage() {
         disableControls
       )
     ) {
-      void loadQuota(pageItems);
+      void loadQuota(pageItems, { explicit: true });
     }
   }, [disableControls, error, filesGeneration, loading, loadQuota, pageItems, sessionGeneration]);
 
@@ -493,17 +506,37 @@ export function QuotaPage() {
             }
           />
         ) : (
-          // One container for every layout, so switching layouts never remounts the cards.
-          <StackedColumns
-            stacked={layout !== 'even'}
-            className={layout === 'even' ? styles.grid : undefined}
-            {...(layout === 'compact' ? QUOTA_COMPACT_COLUMNS : QUOTA_STACKED_COLUMNS)}
-            items={pageItems.map((entry, index) => ({
-              key: cardKey(entry),
-              node: renderCard(entry, index),
-              settled: getQuota(entry)?.status !== 'loading',
-            }))}
-          />
+          // One container per group and layout, so switching layouts never remounts the cards.
+          <div className={styles.groups}>
+            {families.map((family) => (
+              <QuotaFamilyPanel
+                key={family.id}
+                family={family}
+                stacked={layout !== 'even'}
+                gridClassName={layout === 'even' ? styles.grid : undefined}
+                grid={layout === 'compact' ? QUOTA_COMPACT_COLUMNS : QUOTA_STACKED_COLUMNS}
+                renderCard={(row) => renderCard(row.entry, pageItems.indexOf(row.entry))}
+                isSettled={(row) => getQuota(row.entry)?.status !== 'loading'}
+              />
+            ))}
+            {otherItems.length > 0 && (
+              <section className={styles.otherGroup}>
+                {families.length > 0 && (
+                  <h2 className={styles.otherTitle}>{t('quota_management.other_providers')}</h2>
+                )}
+                <StackedColumns
+                  stacked={layout !== 'even'}
+                  className={layout === 'even' ? styles.grid : undefined}
+                  {...(layout === 'compact' ? QUOTA_COMPACT_COLUMNS : QUOTA_STACKED_COLUMNS)}
+                  items={otherItems.map((entry) => ({
+                    key: cardKey(entry),
+                    node: renderCard(entry, pageItems.indexOf(entry)),
+                    settled: getQuota(entry)?.status !== 'loading',
+                  }))}
+                />
+              </section>
+            )}
+          </div>
         )}
 
         {!loading && filteredEntries.length > QUOTA_PAGE_SIZE && (

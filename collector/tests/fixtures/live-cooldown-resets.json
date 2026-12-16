@@ -1,0 +1,40 @@
+{
+ "resets": [
+  {
+   "ts": 1797380255716,
+   "auth_id": "<email>",
+   "auth_index": "8001fb041c1be470",
+   "model_key": "",
+   "note": null,
+   "reason": "quota_back",
+   "left": 0.030000000000000027
+  },
+  {
+   "ts": 1797380255716,
+   "auth_id": "<email>",
+   "auth_index": "8001fb041c1be470",
+   "model_key": "claude-haiku-5-5",
+   "note": null,
+   "reason": "quota_back",
+   "left": 0.030000000000000027
+  },
+  {
+   "ts": 1797380255716,
+   "auth_id": "<email>",
+   "auth_index": "8001fb041c1be470",
+   "model_key": "claude-opus-5-5",
+   "note": null,
+   "reason": "quota_back",
+   "left": 0.030000000000000027
+  },
+  {
+   "ts": 1797380255716,
+   "auth_id": "<email>",
+   "auth_index": "8001fb041c1be470",
+   "model_key": "claude-sonnet-5-5",
+   "note": null,
+   "reason": "quota_back",
+   "left": 0.030000000000000027
+  }
+ ]
+}

@@ -1,0 +1,391 @@
+// Calm top bar: neutral raised surface, active page marked by a thin accent underline.
+$bar-height: 66px;
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: $z-dropdown + 1;
+  background: var(--surface-raised);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-soft);
+  color: var(--text-secondary);
+  // The page below scrolls inside its own container; keep this row aligned with
+  // the content column when that container shows a classic scrollbar.
+  padding-right: var(--scrollbar-width);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  height: $bar-height;
+  width: calc(100% - 2 * var(--page-gutter));
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -0.45px;
+  text-decoration: none;
+}
+
+.logo {
+  flex-shrink: 0;
+  color: var(--text-primary);
+}
+
+.primary {
+  display: flex;
+  align-items: stretch;
+  gap: 30px;
+  align-self: stretch;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 500;
+  // Links scroll inside the bar instead of spilling over the utilities.
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.navLink {
+  position: relative;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color var(--dur-hover) var(--ease-out-strong);
+
+  &:hover,
+  &[aria-current='page'] {
+    color: var(--text-primary);
+  }
+
+  &[aria-current='page']::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--calm-accent);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--calm-accent);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+.utilities {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+
+  // Buttons supplied by the layout (refresh, language, theme, logout).
+  :global(.btn) {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    color: var(--text-secondary);
+
+    > span {
+      display: inline-flex;
+      line-height: 0;
+    }
+
+    &:hover {
+      background: var(--surface-inset);
+      color: var(--text-primary);
+    }
+  }
+}
+
+.updated {
+  margin-right: 12px;
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.menu {
+  position: relative;
+}
+
+.menuButton {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-hover) var(--ease-out-strong),
+    transform var(--dur-press) var(--ease-out-strong);
+
+  &:hover,
+  &[aria-expanded='true'],
+  &[data-active] {
+    background: var(--surface-inset);
+    color: var(--text-primary);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &:active {
+      transform: scale(0.96);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--calm-accent);
+    outline-offset: 2px;
+  }
+}
+
+.popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: $z-dropdown + 2;
+  width: 240px;
+  max-height: calc(100vh - $bar-height - 24px);
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background: var(--surface-raised);
+  box-shadow:
+    var(--shadow-soft),
+    0 10px 24px rgb(0 0 0 / 0.09);
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform-origin: top right;
+    animation: popoverIn var(--dur-hover) var(--ease-out-strong);
+  }
+}
+
+@keyframes popoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color var(--dur-hover) var(--ease-out-strong);
+
+  // Also used by the action buttons at the bottom of the menu.
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+
+  svg {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+  }
+
+  &:hover,
+  &:focus-visible {
+    background: var(--surface-inset);
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--calm-accent);
+  }
+
+  &[aria-current='page'] {
+    font-weight: 600;
+    box-shadow: inset 2px 0 0 var(--calm-accent);
+  }
+}
+
+.actions {
+  margin-top: 5px;
+  padding-top: 5px;
+  border-top: 1px solid var(--border-primary);
+}
+
+.languages {
+  padding: 2px 0 4px 42px;
+}
+
+.languageOption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--surface-inset);
+    color: var(--text-primary);
+    outline: none;
+  }
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--calm-accent);
+  }
+
+  &[aria-pressed='true'] {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+}
+
+.menuText {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.count {
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.caption,
+.subcaption {
+  display: block;
+  padding: 10px 12px 4px;
+  margin-top: 5px;
+  border-top: 1px solid var(--border-color);
+  color: var(--text-tertiary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.subcaption {
+  margin-top: 0;
+  padding-top: 6px;
+  border-top: 0;
+}
+
+.pluginLogo {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1150px) {
+  .inner {
+    gap: 32px;
+  }
+
+  .primary {
+    gap: 20px;
+  }
+
+  .updated {
+    display: none;
+  }
+}
+
+// Phone: brand and utilities share the first row; the primary links get their
+// own row and scroll sideways inside the bar rather than widening the page.
+@media (max-width: $breakpoint-mobile) {
+  .inner {
+    flex-wrap: wrap;
+    gap: 0;
+    height: auto;
+  }
+
+  .brand {
+    order: 1;
+    height: 54px;
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  .utilities {
+    order: 2;
+    height: 54px;
+    gap: 0;
+  }
+
+  .updated {
+    display: inline;
+    margin-right: 3px;
+    font-size: 11px;
+  }
+
+  .primary {
+    order: 3;
+    width: 100%;
+    height: 41px;
+    gap: 22px;
+    font-size: 13px;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .popover {
+    width: min(240px, calc(100vw - 28px));
+    max-height: calc(100vh - 120px);
+  }
+}

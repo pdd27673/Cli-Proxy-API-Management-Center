@@ -15,7 +15,7 @@ export function CopilotQuotaBody({ quota, classes }: QuotaBodyProps<CopilotQuota
       <div className={classes.quotaRowHeader}>
         <span className={classes.quotaModel}>{label}</span>
         <div className={classes.quotaMeta}>
-          <span className={classes.quotaPercent}>{t('copilot_quota.remaining', { percent })}</span>
+          <span className={classes.quotaPercent}>{t('common.quota_left', { percent })}</span>
         </div>
       </div>
       <div

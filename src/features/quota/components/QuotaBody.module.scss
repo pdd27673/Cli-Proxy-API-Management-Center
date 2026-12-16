@@ -78,6 +78,10 @@
 .quotaPercent {
   font-weight: 650;
   color: var(--text-primary);
+
+  &[data-state='bad'] {
+    color: var(--calm-error);
+  }
 }
 
 .quotaReset {
@@ -126,13 +130,14 @@
 .quotaBar {
   height: 6px;
   border-radius: $radius-full;
-  background: color-mix(in srgb, var(--text-primary) 8%, transparent);
+  background: var(--track);
   overflow: hidden;
 }
 
 .quotaBarFill {
   height: 100%;
   border-radius: $radius-full;
+  background: var(--level);
   /* 刷新时平滑重定向到新水位（可中断） */
   transition: width 360ms var(--ease-out-strong, ease);
   /* 数据到达是本页的高潮时刻：水位逐行铺开（每行 40ms 级差）。
@@ -148,16 +153,9 @@
   }
 }
 
-.quotaBarFillHigh {
-  background: var(--viz-success);
-}
-
-.quotaBarFillMedium {
-  background: var(--quota-medium-color);
-}
-
+/* Calm palette: neutral level fill; muted red only for an exhausted window. */
 .quotaBarFillLow {
-  background: var(--viz-failure);
+  background: var(--calm-error);
 }
 
 /* ---------- Antigravity 分组 ---------- */

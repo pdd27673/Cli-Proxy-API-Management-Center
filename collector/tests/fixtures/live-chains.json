@@ -1,0 +1,68 @@
+{
+ "families": [
+  {
+   "family": "claude",
+   "model": "claude-opus-5-5",
+   "nodes": [
+    {
+     "label": "Claude a11\u2026",
+     "priority": 10,
+     "state": "serving",
+     "outUntil": null,
+     "quota": []
+    },
+    {
+     "label": "Claude gmail",
+     "priority": 0,
+     "state": "out",
+     "outUntil": 1797394808006,
+     "quota": []
+    }
+   ],
+   "endsWith": 429,
+   "narrower": [],
+   "allOut": false,
+   "earliestReset": null,
+   "warning": {
+    "accountsLeft": 1,
+    "minutesAtPace": null
+   }
+  },
+  {
+   "family": "gpt",
+   "model": "gpt-6.3-astra",
+   "nodes": [
+    {
+     "label": "Codex b22\u2026",
+     "priority": 10,
+     "state": "out",
+     "outUntil": 1797382238008,
+     "quota": []
+    },
+    {
+     "label": "Codex gmail",
+     "priority": 0,
+     "state": "out",
+     "outUntil": 1797391438005,
+     "quota": []
+    }
+   ],
+   "endsWith": 429,
+   "narrower": [],
+   "allOut": true,
+   "earliestReset": {
+    "at": 1797382238008,
+    "account": "Codex b22\u2026"
+   },
+   "warning": {
+    "accountsLeft": 0,
+    "minutesAtPace": null
+   }
+  }
+ ],
+ "antigravity": {
+  "quota": [],
+  "observedAt": null,
+  "note": "Gemini via T3 \u00b7 not routed"
+ }
+}

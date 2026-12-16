@@ -1,0 +1,350 @@
+// One horizontal row per family: family column, then nodes joined by arrows, then the chain end.
+.chains {
+  padding: 0 20px;
+}
+
+.lane {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  padding: 21px 0;
+
+  & + & {
+    border-top: 1px solid var(--border-color);
+  }
+}
+
+.laneHead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+}
+
+.family {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--text-primary);
+
+  svg {
+    flex-shrink: 0;
+    color: var(--text-secondary);
+  }
+}
+
+.model {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font:
+    11px/1.4 ui-monospace,
+    'SF Mono',
+    Menlo,
+    Consolas,
+    monospace;
+  color: var(--text-tertiary);
+}
+
+.autoToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+  cursor: pointer;
+  transition:
+    color var(--dur-hover) var(--ease-out-strong),
+    border-color var(--dur-hover) var(--ease-out-strong),
+    background var(--dur-hover) var(--ease-out-strong);
+
+  &:hover:not(:disabled) {
+    color: var(--text-primary);
+    border-color: var(--text-tertiary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--calm-accent);
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  &[data-active] {
+    color: var(--text-secondary);
+    background: var(--bg-tertiary);
+  }
+}
+
+.autoDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  opacity: 0.65;
+
+  .autoToggle[data-active] & {
+    background: var(--level-ok);
+    opacity: 1;
+  }
+}
+
+.nodes {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.node {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.arrow {
+  display: flex;
+  flex: 0 0 48px;
+  justify-content: center;
+  color: var(--text-tertiary);
+}
+
+.nodePlain,
+.nodeInset {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+// The serving node sits on a slightly raised inset surface, padded out so its text stays aligned.
+.nodeInset {
+  padding: 9px 10px;
+  margin: -9px -10px;
+  border-radius: var(--radius-md);
+}
+
+.nodeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin-bottom: 5px;
+}
+
+.nodeName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 550;
+  letter-spacing: -0.1px;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 450;
+  color: var(--text-secondary);
+  white-space: nowrap;
+
+  &[data-serving]::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--level-ok);
+  }
+
+  &[data-bad] {
+    color: var(--error-color);
+  }
+}
+
+.reading {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 62px;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.window {
+  color: var(--text-tertiary);
+}
+
+.value {
+  text-align: right;
+
+  &[data-bad] {
+    color: var(--error-color);
+  }
+}
+
+.track {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--track);
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--level);
+  transition: width var(--dur-hover) var(--ease-out-strong);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.end {
+  flex: 0 0 auto;
+  padding-left: 4px;
+  font-size: 12px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.note {
+  grid-column: 2;
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--text-tertiary);
+
+  // The per-family warning ("1 account left ...") is the one note that asks for attention.
+  &[data-warning] {
+    color: var(--warning-text);
+  }
+}
+
+.footnote {
+  margin: 0;
+  padding-block: 12px;
+  border-top: 1px solid var(--border-color);
+  font-size: 12px;
+  color: var(--text-tertiary);
+}
+
+@media (max-width: 1100px) {
+  .lane {
+    grid-template-columns: 120px minmax(0, 1fr);
+    column-gap: 12px;
+  }
+
+  .family {
+    gap: 6px;
+    font-size: 14px;
+  }
+
+  .nodeHead {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+  }
+
+  .arrow {
+    flex-basis: 24px;
+  }
+
+  .end {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 850px) {
+  .lane {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+
+  .laneHead {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .note {
+    grid-column: 1;
+  }
+
+  .reading {
+    grid-template-columns: 41px minmax(0, 1fr) 52px;
+    gap: 4px;
+  }
+}
+
+// Phone: the chain reads top to bottom, arrows turn down.
+@media (max-width: 680px) {
+  .chains {
+    padding: 0 15px;
+  }
+
+  .lane {
+    padding: 16px 0;
+  }
+
+  .nodes {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .node {
+    flex: none;
+  }
+
+  .nodeInset {
+    padding: 7px;
+    margin: -7px;
+  }
+
+  .nodeHead {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .arrow {
+    flex-basis: auto;
+    justify-content: flex-start;
+    padding: 8px 0 8px 2px;
+
+    svg {
+      transform: rotate(90deg);
+    }
+  }
+
+  .end {
+    padding-left: 2px;
+  }
+}

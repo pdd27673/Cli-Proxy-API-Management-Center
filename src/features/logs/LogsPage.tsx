@@ -1,4 +1,13 @@
-import { memo, useCallback, useDeferredValue, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import {
+  memo,
+  useCallback,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+} from 'react';
 import type { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui/Card';
@@ -48,11 +57,13 @@ import { errorLogViewerReducer } from './model/errorLogViewer';
 import { shouldExitLogFullscreen } from './model/logFullscreen';
 import { useLogFilters } from './hooks/useLogFilters';
 import { isNearBottom, useLogScroller } from './hooks/useLogScroller';
+import { RequestsView } from './requests/RequestsView';
+import { useLogsRequests } from './requests/useLogsRequests';
 import styles from './LogsPage.module.scss';
 
 const INITIAL_DISPLAY_LINES = INITIAL_VISIBLE_LINES;
 
-type TabType = 'logs' | 'errors';
+type TabType = 'requests' | 'logs' | 'errors';
 
 interface LogRowProps {
   line: LogEntry;
@@ -130,7 +141,7 @@ const LogRow = memo(function LogRow({
                 ? styles.statusSuccess
                 : line.statusCode >= 300 && line.statusCode < 400
                   ? styles.statusInfo
-                  : line.statusCode >= 400 && line.statusCode < 500
+                  : line.statusCode >= 400 && line.statusCode < 500 && line.statusCode !== 429
                     ? styles.statusWarn
                     : styles.statusError,
             ].join(' ')}
@@ -168,7 +179,7 @@ const LogRow = memo(function LogRow({
   );
 });
 
-export function LogsPage() {
+export function LogsPage({ initialTab = 'requests' }: { initialTab?: TabType } = {}) {
   const { t } = useTranslation();
   const showNotification = useNotificationStore((state) => state.showNotification);
   const connectionStatus = useAuthStore((state) => state.connectionStatus);
@@ -177,7 +188,8 @@ export function LogsPage() {
   const config = useConfigStore((state) => state.config);
   const requestLogEnabled = config?.requestLog ?? false;
 
-  const [activeTab, setActiveTab] = useState<TabType>('logs');
+  const [activeTab, setActiveTab] = useState<TabType>(initialTab);
+  const requestsView = useLogsRequests(activeTab === 'requests');
   const [searchQuery, setSearchQuery] = useState('');
   const deferredSearchQuery = useDeferredValue(searchQuery);
   const [hideManagementLogs, setHideManagementLogs] = useLocalStorage(
@@ -263,7 +275,13 @@ export function LogsPage() {
     }
   };
 
-  useHeaderRefresh(() => (activeTab === 'errors' ? loadErrorLogs() : loadLogs(false)));
+  useHeaderRefresh(() =>
+    activeTab === 'requests'
+      ? requestsView.refresh()
+      : activeTab === 'errors'
+        ? loadErrorLogs()
+        : loadLogs(false)
+  );
 
   const downloadErrorLog = async (name: string) => {
     const session = requests.session.capture();
@@ -465,7 +483,10 @@ export function LogsPage() {
     async (raw: string) => {
       const ok = await copyToClipboard(raw);
       if (ok) {
-        showNotification(t('logs.copy_success', { defaultValue: 'Copied to clipboard' }), 'success');
+        showNotification(
+          t('logs.copy_success', { defaultValue: 'Copied to clipboard' }),
+          'success'
+        );
       } else {
         showNotification(t('logs.copy_failed', { defaultValue: 'Copy failed' }), 'error');
       }
@@ -540,6 +561,17 @@ export function LogsPage() {
         <div className={styles.tabBar} role="group" aria-label={t('logs.title')}>
           <button
             type="button"
+            className={`${styles.tabItem} ${activeTab === 'requests' ? styles.tabActive : ''}`}
+            aria-pressed={activeTab === 'requests'}
+            onClick={() => {
+              setFullscreenLogs(false);
+              setActiveTab('requests');
+            }}
+          >
+            {t('logs.req_tab_requests')}
+          </button>
+          <button
+            type="button"
             className={`${styles.tabItem} ${activeTab === 'logs' ? styles.tabActive : ''}`}
             aria-pressed={activeTab === 'logs'}
             onClick={() => setActiveTab('logs')}
@@ -561,6 +593,38 @@ export function LogsPage() {
       </header>
 
       <div className={styles.content}>
+        {activeTab === 'requests' && (
+          <RequestsView
+            health={requestsView.health}
+            rows={requestsView.rows}
+            loading={requestsView.loading}
+            error={requestsView.error}
+            hasMore={requestsView.hasMore}
+            onLoadMore={requestsView.loadMore}
+            onRetry={requestsView.retry}
+            onSelect={requestsView.select}
+            filters={{
+              value: requestsView.filters,
+              onChange: requestsView.setFilters,
+              options: requestsView.options,
+            }}
+            selectedId={requestsView.selected?.id ?? null}
+            detail={
+              requestsView.selected
+                ? {
+                    row: requestsView.selected,
+                    trace: requestsView.trace,
+                    loading: requestsView.traceLoading,
+                    error: requestsView.traceError,
+                    resets: requestsView.resets,
+                    onRetry: requestsView.retryTrace,
+                    onBack: requestsView.close,
+                  }
+                : null
+            }
+          />
+        )}
+
         {activeTab === 'logs' && (
           <Card
             className={[styles.logCard, fullscreenLogs ? styles.logCardFullscreen : '']

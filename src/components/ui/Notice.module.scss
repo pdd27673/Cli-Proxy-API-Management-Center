@@ -1,0 +1,27 @@
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 17px;
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--text-primary);
+}
+
+.attention {
+  border-left: 2px solid var(--calm-error);
+  background: color-mix(in srgb, var(--calm-error) 7%, transparent);
+}
+
+.warning {
+  border-left: 2px solid var(--warning-color);
+  background: var(--warning-bg);
+}
+
+.title {
+  font-size: 14px;
+}
+
+.action {
+  flex-shrink: 0;
+}

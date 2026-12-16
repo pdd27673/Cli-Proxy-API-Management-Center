@@ -1,0 +1,36 @@
+=== REQUEST INFO ===
+Version: 8.1.25
+URL: /v1/chat/completions
+Method: POST
+Downstream Transport: http
+Upstream Transport: http
+Timestamp: 2026-12-15T22:29:44.878338Z
+
+
+=== HEADERS ===
+Accept: */*
+Content-Type: application/json
+Content-Length: 101
+User-Agent: curl/8.14.1
+
+
+=== REQUEST BODY ===
+{"model":"gemini-4-neon-medium","messages":"<removed>"}
+=== API RESPONSE ===
+Timestamp: 2026-12-15T22:29:44.878586Z
+{"error":{"message":"unknown provider for model gemini-4-neon-medium","type":"invalid_request_error","code":"model_not_found","param":"model"}}
+
+
+=== RESPONSE ===
+Status: 400
+
+Headers:
+Access-Control-Allow-Headers: Authorization, Content-Type, X-Api-Key, X-Goog-Api-Key, Anthropic-Version, Anthropic-Beta
+Access-Control-Expose-Headers: X-CPA-TRACE-ID, X-CPA-VERSION, X-CPA-COMMIT, X-CPA-BUILD-DATE, X-CPA-SUPPORT-PLUGIN, X-CPA-SERVER-ID, X-CPA-HOME-VERSION, X-CPA-HOME-BUILD-DATE, X-SERVER-VERSION, X-SERVER-BUILD-DATE, Location, Retry-After, ETag, X-Request-Id, OpenAI-Request-Id
+Content-Type: application/json
+Access-Control-Allow-Origin: *
+Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS
+Vary: Accept-Encoding
+
+Body:
+{"error":{"message":"unknown provider for model gemini-4-neon-medium","type":"invalid_request_error","code":"model_not_found","param":"model"}}

@@ -1,0 +1,12 @@
+.panel {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.inset {
+  background: var(--surface-inset);
+  box-shadow: none;
+}

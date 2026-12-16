@@ -1,0 +1,15 @@
+{
+ "ingest": {
+  "state": "subscribed",
+  "lastRecordTs": 1797382151649,
+  "backlogDrained": 1,
+  "badMessages": 1,
+  "badReasons": {
+   "rejected by scrub (keys: support_refresh)": 1
+  },
+  "dbErrors": 0
+ },
+ "lastRecordTs": 1797382151649,
+ "rejectionsPolledAt": 1797382185420,
+ "snapshotAt": 1797382155427
+}

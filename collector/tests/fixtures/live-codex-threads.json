@@ -1,0 +1,23 @@
+{
+ "total": 2,
+ "byProvider": {
+  "openai": 1,
+  "openai_token_sharing": 1
+ },
+ "threads": [
+  {
+   "id": "00000000-0000-7000-8000-000000000001",
+   "title": "Example thread A",
+   "cwd": "/Users/example/project-a",
+   "model_provider": "openai",
+   "updated_at": 1797300000
+  },
+  {
+   "id": "00000000-0000-7000-8000-000000000002",
+   "title": "Example thread B",
+   "cwd": "/Users/example/project-b",
+   "model_provider": "openai_token_sharing",
+   "updated_at": 1797200000
+  }
+ ]
+}

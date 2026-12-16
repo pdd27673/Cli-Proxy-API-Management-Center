@@ -1,0 +1,42 @@
+{
+ "families": [
+  {
+   "family": "claude",
+   "model": "claude-opus-5-5",
+   "nodes": [
+    {
+     "label": "Claude a11",
+     "priority": 10,
+     "state": "serving",
+     "out_until": null,
+     "quota": [
+      { "window": "5h", "left": 0.71, "resets_at": 1797400000000, "observed_at": 1797390000000 },
+      { "window": "weekly", "left": 0.38, "resets_at": 1797900000000, "observed_at": 1797390000000 }
+     ]
+    },
+    {
+     "label": "Claude gmail",
+     "priority": 0,
+     "state": "out",
+     "out_until": 1797400000000,
+     "quota": [
+      { "window": "5h", "left": 0, "resets_at": 1797400000000, "observed_at": 1797390000000 },
+      { "window": "weekly", "left": 1, "resets_at": 1797900000000, "observed_at": 1797390000000 }
+     ]
+    }
+   ],
+   "ends_with": 429,
+   "narrower": [],
+   "all_out": false,
+   "earliest_reset": null,
+   "warning": null
+  }
+ ],
+ "antigravity": {
+  "quota": [
+   { "window": "5h", "left": 0.38, "resets_at": 1797400000000, "observed_at": 1797390000000, "group": "Claude/GPT" }
+  ],
+  "observed_at": 1797390000000,
+  "note": "Gemini via T3 · not routed"
+ }
+}

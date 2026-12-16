@@ -18,7 +18,7 @@ export function GoogleUltraQuotaBody({ quota, classes }: QuotaBodyProps<GoogleUl
                   <span className={classes.quotaModel}>{bucket.label}</span>
                   <div className={classes.quotaMeta}>
                     <span className={classes.quotaPercent}>
-                      {t('plugin_quota.remaining_percent', { percent })}
+                      {t('common.quota_left', { percent })}
                     </span>
                     {bucket.resetTime && (
                       <time className={classes.quotaReset} dateTime={bucket.resetTime}>

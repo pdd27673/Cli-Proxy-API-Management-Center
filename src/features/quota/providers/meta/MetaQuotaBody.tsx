@@ -54,7 +54,7 @@ export function MetaQuotaBody({ quota, classes }: QuotaBodyProps<MetaQuotaState>
                 <span className={classes.quotaPercent}>
                   {remaining === null
                     ? t('meta_quota.unknown')
-                    : t('meta_quota.remaining', { percent: Number(remaining.toFixed(1)) })}
+                    : t('common.quota_left', { percent: Number(remaining.toFixed(1)) })}
                 </span>
                 {resetDisplay && (
                   <QuotaResetLabel display={resetDisplay} classes={classes} soon={soon} />

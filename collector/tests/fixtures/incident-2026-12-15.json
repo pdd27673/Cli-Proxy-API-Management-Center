@@ -1,0 +1,277 @@
+{
+  "_about": "Scrubbed from the user's real CLIProxyAPI error logs on 2026-12-15 (no tokens, emails or request bodies). Account labels replace auth ids.",
+  "labels": {
+    "claude-a11": "Claude a11…",
+    "claude-gmail": "Claude gmail",
+    "codex-b22": "Codex b22…",
+    "codex-gmail": "Codex gmail",
+    "antigravity": "Antigravity"
+  },
+  "traces": [
+    {
+      "trace_id": "tr-2028",
+      "inbound_ts": "2026-12-15T20:28:36.919426Z",
+      "endpoint": "/v1/responses",
+      "client": {
+        "user_agent": "T3 Code/0.177.4 (Mac OS 27.3.0; arm64) unknown (T3 Code; 0.1.16)",
+        "originator": "T3 Code",
+        "session_id": "01a27b64-6fc2-70d2-ad70-10bd49a2b87e",
+        "is_subagent": true
+      },
+      "model": "claude-opus-5-5-medium",
+      "attempts": [
+        {
+          "execution_id": "tr-2028-a1",
+          "trace_id": "tr-2028",
+          "ts": "2026-12-15T20:28:37.100153Z",
+          "provider": "antigravity",
+          "auth_label": "antigravity",
+          "model": "claude-opus-5-5-medium",
+          "failed": true,
+          "fail": {
+            "status_code": 429,
+            "message": "5-hour third-party usage limit reached. Switch to Gemini models or wait for your limit to reset. Resets in 4h36m8s.",
+            "reason": [
+              "QUOTA_EXHAUSTED"
+            ]
+          }
+        }
+      ],
+      "final_status": 429
+    },
+    {
+      "trace_id": "tr-2057",
+      "inbound_ts": "2026-12-15T20:57:16.169814Z",
+      "endpoint": "/v1/responses",
+      "client": {
+        "user_agent": "T3 Code/0.177.4 (Mac OS 27.3.0; arm64) unknown (T3 Code; 0.1.16)",
+        "originator": "T3 Code",
+        "session_id": "01a27b7e-c067-7a60-a582-019cf62f5283",
+        "is_subagent": true
+      },
+      "model": "claude-opus-5-5-medium",
+      "attempts": [
+        {
+          "execution_id": "tr-2057-a1",
+          "trace_id": "tr-2057",
+          "ts": "2026-12-15T20:57:16.632091Z",
+          "provider": "antigravity",
+          "auth_label": "antigravity",
+          "model": "claude-opus-5-5-medium",
+          "failed": true,
+          "fail": {
+            "status_code": 429,
+            "message": "Resource has been exhausted (e.g. check quota).",
+            "reason": [
+              "INSUFFICIENT_G1_CREDITS_BALANCE"
+            ]
+          }
+        }
+      ],
+      "final_status": 429
+    },
+    {
+      "trace_id": "tr-0018",
+      "inbound_ts": "2026-12-15T00:18:25Z",
+      "endpoint": "/v1/responses",
+      "model": "gpt-6-luna",
+      "client": {
+        "user_agent": "T3 Code/0.177.4 (Mac OS 27.3.0; arm64) unknown (T3 Code; 0.1.16)",
+        "originator": "T3 Code",
+        "session_id": "01a27710-9009-7f12-aaf6-6eb7919d2da0",
+        "is_subagent": false
+      },
+      "attempts": [
+        {
+          "execution_id": "tr-0018-a1",
+          "trace_id": "tr-0018",
+          "ts": "2026-12-15T00:18:25.10Z",
+          "provider": "codex",
+          "auth_label": "codex-b22",
+          "model": "gpt-6-luna",
+          "failed": true,
+          "fail": {
+            "status_code": 429,
+            "body": "{\"error\":{\"type\":\"usage_limit_reached\",\"message\":\"The usage limit has been reached\",\"plan_type\":\"plus\",\"resets_at\":1797301516,\"eligible_promo\":null,\"limit_window_minutes\":300,\"resets_in_seconds\":7612}}"
+          }
+        },
+        {
+          "execution_id": "tr-0018-a2",
+          "trace_id": "tr-0018",
+          "ts": "2026-12-15T00:18:25.70Z",
+          "provider": "codex",
+          "auth_label": "codex-gmail",
+          "model": "gpt-6-luna",
+          "failed": true,
+          "fail": {
+            "status_code": 429,
+            "body": "{\"error\":{\"type\":\"usage_limit_reached\",\"message\":\"The usage limit has been reached\",\"plan_type\":\"plus\",\"resets_at\":1797301509,\"eligible_promo\":null,\"limit_window_minutes\":300,\"resets_in_seconds\":7604}}"
+          }
+        }
+      ],
+      "final_status": 429,
+      "synthetic": "reconstructed from the 00:18 error log pair; same trace"
+    }
+  ],
+  "rejections": [
+    {
+      "log_name": "error-v1-responses-2026-12-15T002534-ab18d784.log",
+      "ts": "2026-12-15T00:25:34Z",
+      "endpoint": "/v1/responses",
+      "model": "gpt-6-luna",
+      "status": 429,
+      "code": "model_cooldown",
+      "message": "All credentials for model gpt-6-luna are cooling down via provider codex (last error: usage_limit_reached: The usage limit has been reached)",
+      "session_id": "01a27717-21ca-7980-b0cb-fb58e5a89c32"
+    },
+    {
+      "log_name": "error-v1-chat-completions-2026-12-15T215837-0d7a7e8c.log",
+      "ts": "2026-12-15T21:58:37Z",
+      "endpoint": "/v1/chat/completions",
+      "model": "gemini-4-neon-medium",
+      "status": 400,
+      "code": "model_not_found",
+      "message": "unknown provider for model gemini-4-neon-medium",
+      "session_id": null
+    }
+  ],
+  "snapshot_2028": {
+    "ts": "2026-12-15T20:28:30Z",
+    "credentials": [
+      {
+        "auth_index": "a-claude-a11",
+        "label": "claude-a11",
+        "provider": "claude",
+        "priority": 10,
+        "status": "active",
+        "unavailable": false,
+        "cooldowns": [],
+        "models": [
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "quota": [
+          {
+            "window": "5h",
+            "left": 0.92,
+            "resets_at": 1797381600,
+            "observed_at": "2026-12-15T20:25:00Z"
+          },
+          {
+            "window": "weekly",
+            "left": 0.97,
+            "resets_at": null,
+            "observed_at": "2026-12-15T20:25:00Z"
+          }
+        ]
+      },
+      {
+        "auth_index": "a-claude-gmail",
+        "label": "claude-gmail",
+        "provider": "claude",
+        "priority": 0,
+        "status": "active",
+        "unavailable": false,
+        "cooldowns": [],
+        "models": [
+          "claude-opus-5-5",
+          "claude-sonnet-5-5"
+        ],
+        "quota": [
+          {
+            "window": "5h",
+            "left": 1.0,
+            "resets_at": null,
+            "observed_at": "2026-12-15T20:25:00Z"
+          },
+          {
+            "window": "weekly",
+            "left": 0.76,
+            "resets_at": null,
+            "observed_at": "2026-12-15T20:25:00Z"
+          }
+        ]
+      },
+      {
+        "auth_index": "a-codex-b22",
+        "label": "codex-b22",
+        "provider": "codex",
+        "priority": 10,
+        "status": "active",
+        "unavailable": false,
+        "cooldowns": [],
+        "models": [
+          "gpt-6.3-astra",
+          "gpt-6-luna"
+        ],
+        "quota": [
+          {
+            "window": "5h",
+            "left": 0.76,
+            "resets_at": null,
+            "observed_at": "2026-12-15T20:25:00Z"
+          }
+        ]
+      },
+      {
+        "auth_index": "a-codex-gmail",
+        "label": "codex-gmail",
+        "provider": "codex",
+        "priority": 0,
+        "status": "active",
+        "unavailable": false,
+        "cooldowns": [
+          {
+            "model_key": "gpt-6.3-astra",
+            "retry_at": "2026-12-16T00:35:00Z"
+          }
+        ],
+        "models": [
+          "gpt-6.3-astra",
+          "gpt-6-luna"
+        ],
+        "quota": [
+          {
+            "window": "5h",
+            "left": 0.0,
+            "resets_at": 1797381300,
+            "observed_at": "2026-12-15T20:25:00Z"
+          },
+          {
+            "window": "weekly",
+            "left": 0.48,
+            "resets_at": null,
+            "observed_at": "2026-12-15T20:25:00Z"
+          }
+        ]
+      },
+      {
+        "auth_index": "a-antigravity",
+        "label": "antigravity",
+        "provider": "antigravity",
+        "priority": -10,
+        "status": "active",
+        "unavailable": false,
+        "cooldowns": [
+          {
+            "model_key": "claude-opus-5-5-medium",
+            "retry_at": "2026-12-16T01:04:46Z"
+          }
+        ],
+        "models": [
+          "claude-opus-5-5-low",
+          "claude-opus-5-5-medium",
+          "claude-opus-5-5-high",
+          "gemini-4-neon-medium"
+        ],
+        "quota": []
+      }
+    ]
+  },
+  "user_agents": {
+    "t3_codex": "T3 Code/0.177.4 (Mac OS 27.3.0; arm64) unknown (T3 Code; 0.1.16)",
+    "codex_exec_in_t3_terminal": "T3 Code/0.177.4 (Mac OS 27.3.0; arm64) unknown (codex_exec; 0.177.4)",
+    "curl": "curl/8.14.1",
+    "_note": "Claude Code UA not captured (no Claude error logs retained). Expected prefix 'claude-cli/' — verify during integration I2. T3 Claude sessions and sub-agents carry Originator/Session-Id; Codex sub-agents set parent_session_id."
+  }
+}

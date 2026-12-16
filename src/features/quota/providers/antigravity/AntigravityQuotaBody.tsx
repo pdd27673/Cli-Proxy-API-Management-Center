@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import type { AntigravityQuotaState, AntigravityQuotaSubscription } from '@/types';
 import { InfoTip } from '@/components/ui/Tooltip';
+import { formatAge } from '@/utils/when';
 import { planValueClassForTier, resolveAntigravityCardTier } from '../../cardTier';
 import { QuotaMeter } from '../../components/QuotaMeter';
 import { collectQuotaRowInstants, pickUrgentRowId } from '../../resetSchedule';
@@ -94,7 +95,7 @@ const getAntigravityPlanLabel = (
 };
 
 export function AntigravityQuotaBody({ quota, classes }: QuotaBodyProps<AntigravityQuotaState>) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const groups = quota.groups ?? [];
   const planLabel = getAntigravityPlanLabel(quota.subscription, t);
   const planValueClass = planValueClassForTier(
@@ -149,6 +150,13 @@ export function AntigravityQuotaBody({ quota, classes }: QuotaBodyProps<Antigrav
           </span>
         </div>
       )}
+      {typeof quota.readAt === 'number' && (
+        <div className={classes.quotaReset} data-quota-reading="">
+          {t('quota_management.reading_age', {
+            age: formatAge(quota.readAt, Math.max(nowMs, quota.readAt), i18n.language),
+          })}
+        </div>
+      )}
       {groups.length === 0 ? (
         <div className={classes.quotaMessage}>{t('antigravity_quota.empty_models')}</div>
       ) : (
@@ -179,7 +187,7 @@ export function AntigravityQuotaBody({ quota, classes }: QuotaBodyProps<Antigrav
                 const percent = clamped * 100;
                 const percentLabel = shouldShowAntigravityQuotaAvailable(bucket, group.buckets)
                   ? t('antigravity_quota.quota_available')
-                  : t('antigravity_quota.remaining_percent', {
+                  : t('common.quota_left', {
                       percent: Math.round(percent),
                     });
                 const resetLabel = formatAntigravityResetLabel(bucket.resetTime, t, nowMs);

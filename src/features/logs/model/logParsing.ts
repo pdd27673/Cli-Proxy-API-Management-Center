@@ -1,9 +1,7 @@
 import { HTTP_METHODS, type HttpMethod, type LogLevel, type ParsedLogLine } from './logTypes';
 
 const HTTP_METHOD_REGEX = new RegExp(`\\b(${HTTP_METHODS.join('|')})\\b`);
-const HTTP_REQUEST_PREFIX_REGEX = new RegExp(
-  `^(?:${HTTP_METHODS.join('|')})\\s+(?:"[^"]*"|/\\S+)`
-);
+const HTTP_REQUEST_PREFIX_REGEX = new RegExp(`^(?:${HTTP_METHODS.join('|')})\\s+(?:"[^"]*"|/\\S+)`);
 
 const LOG_TIMESTAMP_REGEX = /^\[?(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?)\]?/;
 const LOG_REQUEST_ID_PREFIX_REGEX = /^\[([a-f0-9]{8}|--------)\]\s*/i;

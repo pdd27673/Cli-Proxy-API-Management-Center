@@ -1,0 +1,90 @@
+{
+ "rows": [
+  {
+   "id": "01a27c53-5769-774f-892e-416439497f94",
+   "ts": 1797382166415,
+   "model": "claude-opus-5-5",
+   "client": "T3 \u00b7 Claude",
+   "account": "Claude a11\u2026",
+   "attempts": 1,
+   "status": "ok",
+   "class": "ok",
+   "cost": 0.18508339999999998,
+   "tokens": {
+    "input": 2,
+    "output": 2142
+   },
+   "latencyMs": 19091,
+   "error": null
+  },
+  {
+   "id": "01a27c53-4542-7ea2-8f44-7aa1e6bed631",
+   "ts": 1797382161732,
+   "model": "claude-opus-5-5",
+   "client": "T3 \u00b7 Claude",
+   "account": "Claude a11\u2026",
+   "attempts": 1,
+   "status": "ok",
+   "class": "ok",
+   "cost": 0.161548,
+   "tokens": {
+    "input": 2,
+    "output": 8
+   },
+   "latencyMs": 813,
+   "error": null
+  },
+  {
+   "id": "01a27c53-4542-7e7b-a512-6e86cd1d8e92",
+   "ts": 1797382161731,
+   "model": "claude-opus-5-5",
+   "client": "T3 \u00b7 Claude",
+   "account": "Claude a11\u2026",
+   "attempts": 1,
+   "status": "ok",
+   "class": "ok",
+   "cost": 0.007173,
+   "tokens": {
+    "input": 2,
+    "output": 22
+   },
+   "latencyMs": 625,
+   "error": null
+  },
+  {
+   "id": "01a27c53-2c90-7055-8732-5148207f2ef8",
+   "ts": 1797382155441,
+   "model": "claude-opus-5-5",
+   "client": "T3 \u00b7 Claude",
+   "account": "Claude a11\u2026",
+   "attempts": 1,
+   "status": "ok",
+   "class": "ok",
+   "cost": 0.1495266,
+   "tokens": {
+    "input": 2,
+    "output": 534
+   },
+   "latencyMs": 5932,
+   "error": null
+  },
+  {
+   "id": "01a27c53-1db9-737a-9fb7-4a66b38a2fba",
+   "ts": 1797382151649,
+   "model": "claude-opus-5-5",
+   "client": "T3 \u00b7 Claude",
+   "account": "Claude a11\u2026",
+   "attempts": 1,
+   "status": "ok",
+   "class": "ok",
+   "cost": 0.1453264,
+   "tokens": {
+    "input": 2,
+    "output": 179
+   },
+   "latencyMs": 3703,
+   "error": null
+  }
+ ],
+ "nextCursor": "1797382151649|01a27c53-1db9-737a-9fb7-4a66b38a2fba"
+}

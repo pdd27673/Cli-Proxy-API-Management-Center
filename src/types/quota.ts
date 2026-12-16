@@ -261,6 +261,8 @@ export interface AntigravityQuotaBucket {
 
 export interface AntigravityQuotaState {
   validation?: { url?: string };
+  /** Epoch ms of the last successful reading; shown as its age. */
+  readAt?: number;
   status: 'idle' | 'loading' | 'success' | 'error';
   groups: AntigravityQuotaGroup[];
   subscription?: AntigravityQuotaSubscription | null;

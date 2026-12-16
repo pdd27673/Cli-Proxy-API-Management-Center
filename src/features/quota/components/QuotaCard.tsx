@@ -183,7 +183,11 @@ export function QuotaCard(props: QuotaCardProps) {
             disabled={!canRefresh}
           >
             <IconRefreshCw size={15} aria-hidden="true" className={styles.idleGlyph} />
-            <span className={styles.idleHint}>{t(`${adapter.i18nPrefix}.idle`)}</span>
+            <span className={styles.idleHint}>
+              {entry.type === 'antigravity'
+                ? t('quota_management.not_checked_yet')
+                : t(`${adapter.i18nPrefix}.idle`)}
+            </span>
           </button>
         ) : loading && !retainedClaudeUsage ? (
           <div className={styles.skeleton} aria-busy="true">
