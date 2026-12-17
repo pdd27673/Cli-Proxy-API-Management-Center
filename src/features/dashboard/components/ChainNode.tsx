@@ -8,20 +8,28 @@ import styles from './FallbackChains.module.scss';
 const findWindow = (quota: CollectorQuotaOut[], window: string) =>
   quota.find((q) => q.window.toLowerCase() === window);
 
-/** One "5h [bar] 92% left" line; the reset time rides on the tooltip. */
-function Reading({ label, left, title }: { label: string; left: number | null; title?: string }) {
+/** One "5h [bar] 92% left" reading with its visible reset time below the bar. */
+function Reading({
+  label,
+  left,
+  resetsAt,
+}: {
+  label: string;
+  left: number | null;
+  resetsAt?: string;
+}) {
   const { t } = useTranslation();
   const known = left !== null && Number.isFinite(left);
   const percent = known ? Math.round(Math.min(100, Math.max(0, left))) : 0;
   const level = quotaLevel(known ? left : null);
   const text = known ? t('common.quota_left', { percent }) : '—';
+  const aria = known
+    ? resetsAt
+      ? `${label}: ${text}, ${resetsAt}`
+      : `${label}: ${text}`
+    : t('common.quota_unknown', { label });
   return (
-    <div
-      className={styles.reading}
-      role="img"
-      title={title}
-      aria-label={known ? `${label}: ${text}` : t('common.quota_unknown', { label })}
-    >
+    <div className={styles.reading} role="img" title={resetsAt} aria-label={aria}>
       <span className={styles.window}>{label}</span>
       <span className={styles.track} aria-hidden="true" data-quota-level={level}>
         <span className={styles.fill} style={{ width: `${percent}%` }} />
@@ -29,6 +37,7 @@ function Reading({ label, left, title }: { label: string; left: number | null; t
       <span className={styles.value} data-bad={level === 'critical' || undefined}>
         {text}
       </span>
+      {resetsAt && <span className={styles.reset}>{resetsAt}</span>}
     </div>
   );
 }
@@ -63,7 +72,7 @@ export function ChainNode({ node }: { node: CollectorChainNode }) {
             key={window}
             label={window === '5h' ? t('dashboard.window_5h') : t('dashboard.window_weekly')}
             left={reading?.leftPercent ?? null}
-            title={
+            resetsAt={
               reading?.resetsAt
                 ? t('dashboard.resets_at', { time: formatWhen(reading.resetsAt, i18n.language) })
                 : undefined

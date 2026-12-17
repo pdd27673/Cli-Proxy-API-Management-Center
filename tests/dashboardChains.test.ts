@@ -46,11 +46,11 @@ describe('FallbackChains', () => {
     expect(html).not.toMatch(/(?<![0-9])1% left/);
   });
 
-  test('lays nodes out in a row joined by arrows, with resets on the tooltip', () => {
+  test('lays nodes out in a row joined by arrows, with visible reset times and tooltips', () => {
     const html = render(createElement(FallbackChains, { chains: loadChains('chains-quota.json') }));
     expect(html).toMatch(/<li[^>]*aria-hidden="true"[^>]*><svg/);
     expect(html).toMatch(/title="Resets [^"]+"/);
-    expect(html).not.toMatch(/>Resets /);
+    expect(html).toMatch(/>Resets [^<]+</);
     expect(html).toContain('When no account can serve a request, the proxy returns 429.');
   });
 
