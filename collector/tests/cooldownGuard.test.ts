@@ -136,13 +136,22 @@ describe('I1: only quota cooldowns are reset', () => {
     c.cooldowns = [{ model_key: 'claude-fable-5-2', retry_at: NOW + 60_000, reason: 'quota', scope: 'model', http_status: 429 }];
     expect(await run(c)).toBe(0);
   });
-  test('(b) credential-wide credential_quota plus a model-scoped quota cooldown is not reset', async () => {
+  test('(b) credential-wide credential_quota plus an independent model-scoped quota cooldown (different deadline) is not reset', async () => {
     const c = cred('claude', 1000);
     c.cooldowns = [
       { model_key: '', retry_at: NOW + 60_000, reason: 'credential_quota', scope: 'credential' },
-      { model_key: 'claude-fable-5-2', retry_at: NOW + 60_000, reason: 'quota', scope: 'model' },
+      { model_key: 'claude-fable-5-2', retry_at: NOW + 3_600_000, reason: 'quota', scope: 'model' },
     ];
     expect(await run(c)).toBe(0);
+  });
+  test('credential-wide credential_quota plus its propagated sibling and triggering model entries (same retry_at) IS reset', async () => {
+    const c = cred('codex', 1000, 1);
+    c.cooldowns = [
+      { model_key: '', retry_at: NOW + 172_800_000, reason: 'credential_quota', scope: 'credential' },
+      { model_key: 'gpt-6-luna', retry_at: NOW + 172_800_000, reason: 'credential_quota', scope: 'model' },
+      { model_key: 'gpt-6.3-astra', retry_at: NOW + 172_800_000, reason: 'quota', http_status: 429, scope: 'model' },
+    ];
+    expect(await run(c)).toBe(1);
   });
   test('a credential-wide plain quota cooldown alone is not enough (needs credential_quota)', async () => {
     const c = cred('claude', 1000);
