@@ -9,6 +9,7 @@ import { clientLabel } from './derive';
 import { startIngest } from './ingest';
 import { maybeSchedulePriorities } from './priorityScheduler';
 import { ProxyApi } from './proxyApi';
+import { maybeRefreshExpiredTokens, type RefreshGuardState } from './refreshGuard';
 import { defaultPriceRows } from './pricing';
 import {
   QUOTA_POLL_INTERVAL_MS,
@@ -65,15 +66,20 @@ async function main() {
   } {
   const api = new ProxyApi(cfg.proxyBase, key);
   const quotaCache: QuotaCache = new Map();
+  const refreshState: RefreshGuardState = new Map();
 
-  // --- snapshot job (also runs the cooldown guard and smart priority scheduler) ---
+  // --- snapshot job (also runs the refresh guard, cooldown guard and smart priority scheduler) ---
   let snapshotRunning = false;
   let failTimer: ReturnType<typeof setTimeout> | null = null;
   const snapshotJob = async () => {
     if (snapshotRunning) return;
     snapshotRunning = true;
     try {
-      const snap = await takeSnapshot(api, quotaCache);
+      let snap = await takeSnapshot(api, quotaCache);
+      const refreshed = await maybeRefreshExpiredTokens(api, snap, refreshState, log);
+      if (refreshed.some((r) => r.ok)) {
+        snap = await takeSnapshot(api, quotaCache);
+      }
       await maybeClearCooldowns(api, db, snap);
       await maybeSchedulePriorities(api, db, snap);
       db.insertSnapshot(snap);

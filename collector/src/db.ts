@@ -33,6 +33,10 @@ export interface CredentialSnap {
   quota_blocked?: boolean;
   recovery_stage?: string;
   status_message?: string;
+  /** Epoch ms when the OAuth access token expires (non-secret); null/absent if unknown. */
+  access_token_expires_at?: number | null;
+  /** True when the proxy requires interactive re-login rather than token refresh. */
+  requires_sign_in?: boolean;
   /** Short non-secret codes only: reason (quota, credential_quota, ...), HTTP status, scope. */
   cooldowns: { model_key: string; retry_at: number; reason?: string; http_status?: number; scope?: string }[];
   models: string[];

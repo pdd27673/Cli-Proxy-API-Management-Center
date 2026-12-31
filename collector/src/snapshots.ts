@@ -167,6 +167,8 @@ export async function takeSnapshot(
       quota_blocked: f.quota_blocked === true,
       recovery_stage: str(f.recovery_stage),
       status_message: statusCode(f.status_message),
+      access_token_expires_at: parseRetryAt(f.access_token_expires_at ?? f.expired),
+      requires_sign_in: f.requires_sign_in === true,
       cooldowns,
       models,
       quota: provider.toLowerCase() === 'antigravity' ? passiveQuota(f) : (quotaCache.get(authIndex) ?? []),
